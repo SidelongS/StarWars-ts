@@ -1,6 +1,8 @@
 export interface SWContextValue {
     hero: string;
     changeHero: (hero: string) => void;
+    title: string;
+    changeTitle: (title: string) => void;
 }
 
 export interface Hero {

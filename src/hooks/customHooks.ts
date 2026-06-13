@@ -4,14 +4,16 @@ import {characters, defaultHero} from "../utils/constants.ts";
 import {useParams} from "react-router";
 
 export const useValidHero = () => {
-    const {changeHero} = useContext(SWContext)
+    const {changeHero, changeTitle} = useContext(SWContext)
     const {heroId = defaultHero} = useParams();
 
     useEffect(() => {
         if (!(heroId in characters)) {
+            changeTitle('Error');
             return;
         }
         changeHero(heroId);
+        changeTitle(characters[heroId].name);
     }, [changeHero, heroId]);
 
     return {
